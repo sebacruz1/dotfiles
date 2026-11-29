@@ -17,6 +17,7 @@ alias gcm="git commit -m"
 alias gaa="git add ."
 alias gst='git status'
 alias github="gh repo view --web"
+alias gw='git switch'
 
 alias ff='fd --max-depth 1 --type f --hidden --exclude .git'
 alias fv='fd --type f --hidden --exclude .git | fzf | xargs -o nvim'

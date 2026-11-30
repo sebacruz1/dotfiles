@@ -24,3 +24,12 @@ fcd-widget() {
 zle -N fcd-widget
 
 bindkey '^Y' fcd-widget
+
+pcw() {
+  ssh tablet wake-pc || return 1
+  echo "Esperando a la torre..."
+  until ssh -o ConnectTimeout=3 -o BatchMode=yes pc true 2>/dev/null; do
+    sleep 3
+  done
+  echo "Encendido"
+}

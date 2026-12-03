@@ -83,6 +83,7 @@ ohmyzsh/ohmyzsh path:plugins/docker-compose
 ohmyzsh/ohmyzsh path:plugins/sudo
 paulirish/git-open
 fdellwing/zsh-bat
+wbingli/zsh-claudecode-completion
 Aloxaf/fzf-tab
 zdharma-continuum/fast-syntax-highlighting
 EOF
@@ -92,6 +93,8 @@ if [[ ! -f "$ZSTATIC" || "$ZPLUGINS" -nt "$ZSTATIC" ]]; then
   antidote bundle < "$ZPLUGINS" > "$ZSTATIC"
 fi
 source "$ZSTATIC"
+
+(( $+functions[compdef] )) && autoload -Uz _claude && compdef _claude claude
 
 if command -v brew >/dev/null 2>&1; then
   FZF_PREFIX="$HOMEBREW_PREFIX/opt/fzf"

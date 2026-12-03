@@ -27,7 +27,12 @@
 [difftool "nvimdiff"]
     path = nvimdiff
 [merge]
-    tool = nvimdiff
+    tool = diffview
+[mergetool "diffview"]
+    cmd = nvim -n -c "DiffviewOpen" "$MERGED"
+[mergetool]
+    prompt = false
+    keepBackup = false
 [push]
     default = simple
     autoSetupRemote = true

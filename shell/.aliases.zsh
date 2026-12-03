@@ -1,7 +1,7 @@
 # Aliases
 alias ..='cd ..'; alias ...='cd ../..'; alias ....='cd ../../..'
 alias ll='eza -l --git --icons';
-alias ls='eza -la --git --icons'
+alias ls='eza --icons -la --git'
 alias python='python3'; alias pip='pip3'
 alias vim='nvim'
 alias vi='nvim'

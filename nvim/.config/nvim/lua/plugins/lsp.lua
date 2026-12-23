@@ -156,7 +156,23 @@ return {
 					},
 				},
 				marksman = {},
-				pyright = {},
+				pyright = {
+					settings = {
+						python = {
+							analysis = {
+								-- torch y otras librerías re-exportan su API de una forma que pyright marca como privada
+								diagnosticSeverityOverrides = { reportPrivateImportUsage = "none" },
+							},
+						},
+					},
+					-- Si el proyecto tiene .venv, usar ese Python aunque nvim se abra sin activarlo
+					before_init = function(_, config)
+						local py = config.root_dir and (config.root_dir .. "/.venv/bin/python")
+						if py and vim.uv.fs_stat(py) then
+							config.settings.python.pythonPath = py
+						end
+					end,
+				},
 				texlab = {
 					settings = {
 						texlab = {

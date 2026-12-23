@@ -75,8 +75,6 @@ ZSTATIC="${ZDOTDIR:-$HOME}/.zsh_plugins.zsh"
 if [[ ! -f "$ZPLUGINS" || "${ZDOTDIR:-$HOME}/.zshrc" -nt "$ZPLUGINS" ]]; then
   cat > "$ZPLUGINS" <<'EOF'
 ohmyzsh/ohmyzsh path:plugins/git
-ohmyzsh/ohmyzsh path:plugins/composer
-ohmyzsh/ohmyzsh path:plugins/laravel
 ohmyzsh/ohmyzsh path:plugins/npm
 ohmyzsh/ohmyzsh path:plugins/docker
 ohmyzsh/ohmyzsh path:plugins/docker-compose

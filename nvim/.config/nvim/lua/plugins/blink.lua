@@ -7,6 +7,13 @@ return {
 				version = "v2.*",
 				dependencies = { "rafamadriz/friendly-snippets" },
 				config = function()
+					-- Salir del snippet al mover el cursor fuera de él o al borrar su texto,
+					-- para que <Tab> no salte a placeholders de snippets viejos
+					require("luasnip").config.setup({
+						history = false,
+						region_check_events = "CursorMoved,CursorMovedI,InsertEnter",
+						delete_check_events = "TextChanged,InsertLeave",
+					})
 					require("luasnip.loaders.from_vscode").lazy_load()
 				end,
 			},

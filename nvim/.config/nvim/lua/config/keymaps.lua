@@ -47,8 +47,14 @@ map("n", "<C-k>", function()
 	require("smart-splits").move_cursor_up()
 end, { desc = "Move up" })
 map("n", "<C-l>", function()
+	-- si hay multicursores (nvim 0.13+), CTRL-L los limpia; si no, mueve al split derecho
+	local mc_ns = vim.api.nvim_create_namespace("nvim.multicursor")
+	if #vim.api.nvim_buf_get_extmarks(0, mc_ns, 0, -1, { limit = 1 }) > 0 then
+		vim.api.nvim_buf_clear_namespace(0, mc_ns, 0, -1)
+		return
+	end
 	require("smart-splits").move_cursor_right()
-end, { desc = "Move right" })
+end, { desc = "Clear multicursors / Move right" })
 
 -- smart-splits: resize panes
 map("n", "<C-Left>", function()
